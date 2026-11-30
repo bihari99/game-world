@@ -474,3 +474,109 @@ reset();
 })();
 
 </script>
+
+
+
+<section style="background:#17172c;color:white;text-align:center;padding:20px;border-radius:15px;margin:20px">
+
+<h2>🏎️ АВТОГОНКИ</h2>
+
+<p>Очки: <span id="raceScore">0</span></p>
+
+<canvas id="raceGame" width="300" height="420" style="background:#333;border:3px solid #9147ff;max-width:100%"></canvas>
+
+<div style="margin:12px">
+
+<button onclick="raceMove(-1)">⬅️</button>
+
+<button onclick="raceMove(1)">➡️</button>
+
+</div>
+
+<button onclick="raceStart()">🔄 Почати заново</button>
+
+<p id="raceMessage">Об'їжджай перешкоди!</p>
+
+</section>
+
+<script>
+
+(function(){
+
+const c=document.getElementById("raceGame");
+
+const ctx=c.getContext("2d");
+
+let lane=1, obstacles=[], score=0, running=false, timer;
+
+function draw(){
+
+ctx.fillStyle="#333";ctx.fillRect(0,0,300,420);
+
+ctx.strokeStyle="white";ctx.setLineDash([20,20]);ctx.lineWidth=3;
+
+ctx.beginPath();ctx.moveTo(100,0);ctx.lineTo(100,420);ctx.moveTo(200,0);ctx.lineTo(200,420);ctx.stroke();ctx.setLineDash([]);
+
+ctx.fillStyle="#38aaff";ctx.fillRect(lane*100+32,345,36,60);
+
+ctx.fillStyle="#ff4545";
+
+obstacles.forEach(o=>ctx.fillRect(o.lane*100+32,o.y,36,55));
+
+}
+
+function step(){
+
+if(!running)return;
+
+obstacles.forEach(o=>o.y+=5);
+
+if(obstacles.some(o=>o.lane===lane&&o.y>290&&o.y<405)){
+
+running=false;clearInterval(timer);
+
+document.getElementById("raceMessage").innerText="💥 Аварія! Очки: "+score;
+
+return;
+
+}
+
+if(obstacles.length&&obstacles[0].y>430){
+
+obstacles.shift();score++;
+
+document.getElementById("raceScore").innerText=score;
+
+}
+
+if(Math.random()<0.035)obstacles.push({lane:Math.floor(Math.random()*3),y:-60});
+
+draw();
+
+}
+
+window.raceMove=function(d){
+
+lane=Math.max(0,Math.min(2,lane+d));draw();
+
+};
+
+window.raceStart=function(){
+
+clearInterval(timer);
+
+lane=1;score=0;obstacles=[];running=true;
+
+document.getElementById("raceScore").innerText=0;
+
+document.getElementById("raceMessage").innerText="Гонка почалася!";
+
+draw();timer=setInterval(step,40);
+
+};
+
+draw();
+
+})();
+
+</script>
