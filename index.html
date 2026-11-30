@@ -53,6 +53,45 @@ footer{text-align:center;padding:30px;background:#17172c;margin-top:35px}
 <body>
  
 
+<script>
+
+let best = Number(localStorage.getItem("gameWorldRecord") || 0);
+
+const scoreElement = document.getElementById("score");
+
+const gameButton = scoreElement.parentElement.querySelector("button");
+
+const recordElement = document.createElement("h2");
+
+recordElement.style.textAlign = "center";
+
+recordElement.style.color = "gold";
+
+scoreElement.parentElement.appendChild(recordElement);
+
+function updateRecord() {
+
+  let score = Number(scoreElement.innerText);
+
+  if (score > best) {
+
+    best = score;
+
+    localStorage.setItem("gameWorldRecord", best);
+
+  }
+
+  recordElement.innerText = "🏆 Твій рекорд: " + best;
+
+}
+
+gameButton.addEventListener("click", updateRecord);
+
+updateRecord();
+
+</script>
+ 
+
 <header>
 
 <h1>🎮 GAME WORLD</h1>
