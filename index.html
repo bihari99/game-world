@@ -483,6 +483,12 @@ reset();
 
 <p>Очки: <span id="raceScore">0</span></p>
 
+<p style="color:gold;font-weight:bold">
+
+🏆 Рекорд: <span id="raceBest">0</span>
+
+</p>
+
 <canvas id="raceGame" width="300" height="420" style="background:#333;border:3px solid #9147ff;max-width:100%"></canvas>
 
 <div style="margin:12px">
@@ -508,9 +514,9 @@ const c=document.getElementById("raceGame");
 const ctx=c.getContext("2d");
 
 let lane=1, obstacles=[], score=0, running=false, timer;
-
+let raceBest = Number(localStorage.getItem("raceRecord") || 0);
 function draw(){
-
+document.getElementById("raceBest").innerText = raceBest;
 ctx.fillStyle="#333";ctx.fillRect(0,0,300,420);
 
 ctx.strokeStyle="white";ctx.setLineDash([20,20]);ctx.lineWidth=3;
@@ -536,7 +542,11 @@ if(obstacles.some(o=>o.lane===lane&&o.y>290&&o.y<405)){
 running=false;clearInterval(timer);
 
 document.getElementById("raceMessage").innerText="💥 Аварія! Очки: "+score;
-
+if(score>raceBest){
+raceBest=score;
+localStorage.setItem("raceRecord",raceBest);
+document.getElementById("raceBest").innerText=raceBest;
+}
 return;
 
 }
