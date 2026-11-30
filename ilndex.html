@@ -1,1 +1,271 @@
-GAME WORLD
+
+
+<!DOCTYPE html>
+
+<html lang="uk">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GAME WORLD — Ігровий світ</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;
+
+ background:#0b0b18;
+
+ color:white;
+
+ font-family:Arial,sans-serif;
+
+}
+
+header{
+
+ background:#17172e;
+
+ padding:25px;
+
+ text-align:center;
+
+ border-bottom:3px solid #8b45ff;
+
+}
+
+header h1{
+
+ color:#a875ff;
+
+ font-size:42px;
+
+ margin:5px;
+
+}
+
+nav{
+
+ background:#22223c;
+
+ padding:18px;
+
+ text-align:center;
+
+}
+
+nav a{
+
+ color:white;
+
+ text-decoration:none;
+
+ margin:12px;
+
+ font-weight:bold;
+
+}
+
+.hero{
+
+ text-align:center;
+
+ padding:75px 15px;
+
+ background:linear-gradient(135deg,#171735,#39206d);
+
+}
+
+.hero h2{font-size:36px}
+
+.hero p{font-size:18px;color:#ddd}
+
+button{
+
+ background:#853fff;
+
+ color:white;
+
+ border:0;
+
+ padding:14px 25px;
+
+ border-radius:8px;
+
+ font-size:16px;
+
+ cursor:pointer;
+
+}
+
+section{padding:25px}
+
+h2{text-align:center}
+
+.games{
+
+ display:flex;
+
+ flex-wrap:wrap;
+
+ justify-content:center;
+
+ gap:20px;
+
+}
+
+.game{
+
+ background:#20203b;
+
+ border:1px solid #7541c7;
+
+ border-radius:14px;
+
+ padding:25px;
+
+ width:260px;
+
+ text-align:center;
+
+}
+
+.game h3{color:#b58aff}
+
+.game p{color:#ddd}
+
+.news{
+
+ background:#19192e;
+
+ padding:25px;
+
+ margin:25px auto;
+
+ max-width:800px;
+
+ border-radius:12px;
+
+ text-align:center;
+
+}
+
+footer{
+
+ background:#17172e;
+
+ padding:30px;
+
+ text-align:center;
+
+ margin-top:40px;
+
+ color:#aaa;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🎮 GAME WORLD</h1>
+
+<p>Твій світ онлайн-ігор!</p>
+
+</header>
+
+<nav>
+
+<a href="#">Головна</a>
+
+<a href="#games">Ігри</a>
+
+<a href="#news">Новини</a>
+
+<a href="#contact">Контакти</a>
+
+</nav>
+
+<div class="hero">
+
+<h2>Ласкаво просимо у GAME WORLD!</h2>
+
+<p>Відкрий для себе світ найкращих ігор!</p>
+
+<button onclick="document.getElementById('games').scrollIntoView()">
+
+Перейти до ігор
+
+</button>
+
+</div>
+
+<section id="games">
+
+<h2>🔥 Популярні ігри</h2>
+
+<div class="games">
+
+<div class="game">
+
+<h3>🎯 Ігри онлайн</h3>
+
+<p>Цікаві ігри для кожного гравця.</p>
+
+</div>
+
+<div class="game">
+
+<h3>🚀 Новинки</h3>
+
+<p>Дізнавайся про нові ігри.</p>
+
+</div>
+
+<div class="game">
+
+<h3>🏆 Топ ігри</h3>
+
+<p>Найкращі ігри світу.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="news">
+
+<div class="news">
+
+<h2>📰 Ігрові новини</h2>
+
+<p>Тут будуть найсвіжіші новини ігрового світу!</p>
+
+</div>
+
+</section>
+
+<footer id="contact">
+
+<h3>🎮 GAME WORLD</h3>
+
+<p>Твій ігровий світ!</p>
+
+<p>© 2026 GAME WORLD</p>
+
+</footer>
+
+</body>
+
+</html>
