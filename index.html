@@ -264,7 +264,21 @@ const ctx=c.getContext("2d");
 const size=15;
 
 let snake,food,dx,dy,score,timer,dead;
+let snakeBest = Number(localStorage.getItem("snakeRecord") || 0);
 
+const bestDisplay = document.createElement("h3");
+bestDisplay.style.color = "gold";
+bestDisplay.textContent = "🏆 Рекорд Змійки: " + snakeBest;
+
+c.parentElement.insertBefore(bestDisplay, c);
+
+function saveSnakeRecord() {
+  if (score > snakeBest) {
+    snakeBest = score;
+    localStorage.setItem("snakeRecord", snakeBest);
+    bestDisplay.textContent = "🏆 Рекорд Змійки: " + snakeBest;
+  }
+}
 function reset(){
 
 clearInterval(timer);
@@ -318,7 +332,7 @@ snake.unshift(head);
 if(head.x===food.x&&head.y===food.y){
 
 score++;
-
+saveSnakeRecord();
 document.getElementById("snakeScore").textContent=score;
 
 food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};
