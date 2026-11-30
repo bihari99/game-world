@@ -226,4 +226,133 @@ g.style.display=g.innerText.toLowerCase().includes(q)?'block':'none';
 </section>
 
 </html>
+</body>
 
+
+<section style="background:#17172c;color:white;text-align:center;padding:25px;border-radius:15px;margin:20px">
+
+<h2>🐍 ГРА ЗМІЙКА</h2>
+
+<p>Очки: <span id="snakeScore">0</span></p>
+
+<canvas id="snakeGame" width="300" height="300" style="background:#080812;border:2px solid #9147ff;max-width:100%"></canvas>
+
+<div style="margin-top:15px">
+
+<button onclick="snakeMove(0,-1)">⬆️</button><br>
+
+<button onclick="snakeMove(-1,0)">⬅️</button>
+
+<button onclick="snakeMove(0,1)">⬇️</button>
+
+<button onclick="snakeMove(1,0)">➡️</button>
+
+</div>
+
+<button onclick="snakeStart()">🔄 Нова гра</button>
+
+</section>
+
+<script>
+
+(function(){
+
+const c=document.getElementById("snakeGame");
+
+const ctx=c.getContext("2d");
+
+const size=15;
+
+let snake,food,dx,dy,score,timer,dead;
+
+function reset(){
+
+clearInterval(timer);
+
+snake=[{x:10,y:10}];
+
+food={x:5,y:5};dx=1;dy=0;score=0;dead=false;
+
+document.getElementById("snakeScore").textContent=score;
+
+draw();
+
+timer=setInterval(step,130);
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,300,300);
+
+ctx.fillStyle="#ff4545";
+
+ctx.fillRect(food.x*size,food.y*size,size-1,size-1);
+
+ctx.fillStyle="#52e58a";
+
+snake.forEach(p=>ctx.fillRect(p.x*size,p.y*size,size-1,size-1));
+
+}
+
+function step(){
+
+if(dead)return;
+
+let head={x:snake[0].x+dx,y:snake[0].y+dy};
+
+if(head.x<0||head.x>=20||head.y<0||head.y>=20||
+
+snake.some(p=>p.x===head.x&&p.y===head.y)){
+
+dead=true;clearInterval(timer);
+
+alert("Гру завершено! Очки: "+score);
+
+return;
+
+}
+
+snake.unshift(head);
+
+if(head.x===food.x&&head.y===food.y){
+
+score++;
+
+document.getElementById("snakeScore").textContent=score;
+
+food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};
+
+}else snake.pop();
+
+draw();
+
+}
+
+window.snakeMove=function(x,y){
+
+if(x===-dx&&y===-dy)return;
+
+dx=x;dy=y;
+
+};
+
+window.snakeStart=reset;
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="ArrowUp")snakeMove(0,-1);
+
+if(e.key==="ArrowDown")snakeMove(0,1);
+
+if(e.key==="ArrowLeft")snakeMove(-1,0);
+
+if(e.key==="ArrowRight")snakeMove(1,0);
+
+});
+
+reset();
+
+})();
+
+</script>
