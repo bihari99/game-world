@@ -53,6 +53,7 @@ footer{text-align:center;padding:30px;background:#17172c;margin-top:35px}
 <body>
  
 <script>
+ document.addEventListener("DOMContentLoaded", function() {
 
 let best = Number(localStorage.getItem("gameWorldRecord") || 0);
 
@@ -89,8 +90,8 @@ gameButton.addEventListener("click", updateRecord);
 updateRecord();
 
 </script>
+ });
  
-
 <header>
 
 <h1>🎮 GAME WORLD</h1>
